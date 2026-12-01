@@ -44,3 +44,44 @@ Effekt.
 
 - TPF-WP-037 §7 + §13.4 (Annahme, 2026-11-28) · TPF-WP-029 (Shadow-Run D-45a, E1–E4-Termine)
 - WH-001 v1.21 (D-21, D-37, D-45a) · `data/phase_c_label_report.json` · `data/phase_d_oos_report.json`
+
+---
+
+## Eingang Rolf-Lieferung + Review (2026-12-01, TPF)
+
+> **Charakterisierung (D-55):** Review einer EXTERNEN Power-Analyse; deskriptiv, kein Edge-Claim (I-7).
+
+**Lieferung (2026-11-29/30, Rolf, mit KI-Unterstützung):** Entwurf zur Vorregistrierung der
+Live-Shadow-Run-Abgrenzung + `power_ergebnisse.json` + `verluste_je_bein` (414 Beine:
+`ziel, bein, zeilen, verlust_m0, verlust_m1`) + Skripte `tpf_power.py`/`tpf_replik.py`
+(Nachrechnen-Anleitung in der Analyse).
+
+**Kongruenz mit der o. A. Vorregistrierung:**
+
+| Check | Befund |
+|---|---|
+| Unabhängigkeit (keine Shadow-Daten) | ✅ eingehalten — Daten NUR 2018-03 → 2024-12 |
+| Beinzahl vs. Phase-C-Kanonik | ✅ 207 Beine im Selektionsfenster — konsistent |
+| Strenge | ✅ strikter als vorgeschrieben (einseitig 2,5 %/1,25 % statt α = 0,05; MDE-Tabellen bis 2031; Rauschen-Sensitivität explizit) |
+| Rauschen-Basis | ⚠ am 4-TF-Nachbau gemessen, **nicht** an m4-v1.0 (von Rolf selbst als Grenze benannt = sein Vorschlag 6) |
+
+**Befund (deskriptiv):**
+
+- **E1 (2027-03-31):** ~9 Beine (Median; bei 2025/26-Rate ~6) → Fehlalarm-Rate 8,2 % (Soll 2,5 %) —
+  **der Test ist bei n < 24 nicht kalibriert; ein „nicht bestätigt" wäre eine Power-Aussage, keine
+  Effekt-Abwesenheit.**
+- **Skill 20 %:** erst ~Ende 2029 mit ~86 % Erkennungsrate (Restdauer, einseitig 2,5 %) — unter der
+  Annahme des Nachbau-Rauschens; bei doppeltem Rauschen sinkt die Erkennung auf ~25–45 %.
+- **Rauschen entscheidet** (Rolf): halbes Rauschen → 74 % (Skill 20 %, 2027-12-31, α = 1,25 %);
+  doppeltes → 13 %.
+
+**Offene Punkte (vor finaler Registrierung):**
+
+1. **Rolf-Vorschlag 6 (Voraussetzung):** Rechnung mit m4-v1.0-Verlustwerten aus der Purged-CV (D-43)
+   wiederholen → dann Hauptziel, Termin und 20-%-Marke endgültig festlegen; Fehlalarm > 2,5 % →
+   Testschwelle nachkalibrieren.
+2. Regel „Vorteil ab 20 % unwahrscheinlich" noch **nicht** simuliert (nachkalibrierter Test ausstehend).
+3. **Rolf-Vorschlag 1–5** (Hauptziel nur Restdauer; 2027-Termine nur beschreibend; EINER
+   Entscheidungstest am 2029-12-31; Bein erst bei kausal bestätigtem End-Wendepunkt; 3 Ausgänge,
+   einseitig je 2,5 %) = **Antrag zur Annahme — Entscheidung: NUTZER (Merge-Autorität, A5)**.
+   Bis dahin gilt der o. A. Vorregistrierungs-Rahmen unverändert.
