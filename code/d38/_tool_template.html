@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D-38 Markierung — Lauf-Grenzen (nackter Kurs)</title>
+<style>
+  :root{
+    --bg:#0e1116; --bg2:#151b23; --panel:#12171f; --line:#243040;
+    --txt:#dfe6ee; --dim:#8494a6; --acc:#4da3ff; --ok:#39c07f; --warn:#e0a63c;
+    --start:#39c07f; --mitte:#e0a63c; --ende:#e06a4d; --run:#5b8dd6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 "Segoe UI",system-ui,Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column}
+  header{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg2);
+    display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .sub{color:var(--dim);font-size:12.5px}
+  header .win{color:var(--dim);font-size:12.5px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px 14px;padding:9px 16px;border-bottom:1px solid var(--line);
+    background:var(--bg2);align-items:center}
+  .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .grp .lbl{color:var(--dim);font-size:12px;margin-right:2px}
+  button,select{background:#1b232e;color:var(--txt);border:1px solid var(--line);
+    border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  button:active{transform:translateY(1px)}
+  button.primary{background:var(--acc);border-color:var(--acc);color:#04121f;font-weight:600}
+  button.danger{color:#ff9c86;border-color:#4a2c26}
+  button.active{background:var(--acc);border-color:var(--acc);color:#04121f;font-weight:600}
+  .seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .seg button{border:0;border-radius:0;background:transparent}
+  .seg button.active{background:var(--acc);color:#04121f;font-weight:600}
+  .main{flex:1;display:flex;min-height:0}
+  .chart-wrap{flex:1;position:relative;min-width:0}
+  canvas{display:block;width:100%;height:100%;cursor:crosshair}
+  .hover{position:absolute;top:8px;left:10px;background:rgba(14,17,22,.82);border:1px solid var(--line);
+    border-radius:7px;padding:5px 9px;font-size:12px;color:var(--dim);pointer-events:none;white-space:pre}
+  .panel{width:430px;min-width:360px;border-left:1px solid var(--line);background:var(--panel);
+    display:flex;flex-direction:column;overflow:hidden}
+  .sec{padding:10px 14px;border-bottom:1px solid var(--line)}
+  .sec h2{font-size:12.5px;margin:0 0 8px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .slot{background:#0f141b;border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+  .slot .k{font-size:11px;color:var(--dim)}
+  .slot .v{font-size:14px;font-variant-numeric:tabular-nums}
+  .slot.start .v{color:var(--start)} .slot.mitte .v{color:var(--mitte)} .slot.ende .v{color:var(--ende)}
+  .slot.empty .v{color:#3d4a5a}
+  .row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .list{flex:1;overflow:auto;padding:6px 10px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:4px 5px;text-align:left;vertical-align:middle}
+  th{color:var(--dim);font-weight:600;position:sticky;top:0;background:var(--panel);font-size:11px}
+  td input{width:100%;background:#0f141b;border:1px solid var(--line);border-radius:5px;
+    color:var(--txt);padding:4px 6px;font:inherit;font-variant-numeric:tabular-nums}
+  td .del{background:transparent;border:1px solid var(--line);color:#ff9c86;border-radius:5px;
+    padding:3px 8px;cursor:pointer}
+  td .del:hover{border-color:#e06a4d}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#1b2735;color:var(--acc);border:1px solid var(--line)}
+  .msg{padding:8px 14px;font-size:12.5px}
+  .msg.warn{color:var(--warn)} .msg.ok{color:var(--ok)} .msg.err{color:#ff8a70}
+  pre.json{margin:0;background:#0b0f14;border:1px solid var(--line);border-radius:7px;padding:9px;
+    font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfe0f2;max-height:220px;overflow:auto;white-space:pre-wrap}
+  .note{font-size:11.5px;color:var(--dim);margin-top:8px}
+  .kbd{font-family:ui-monospace,monospace;background:#0f141b;border:1px solid var(--line);
+    border-radius:4px;padding:0 5px;font-size:11px}
+  .hidden{display:none}
+  .legend{display:flex;gap:12px;font-size:12px;color:var(--dim)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:middle}
+</style>
+</head>
+<body>
+  <header>
+    <h1>D-38 — Lauf-Grenzen markieren (nackter Kurs)</h1>
+    <span class="sub">Unabhängige, MA-freie Referenz · Kontrolle ≠ Test (D-21) · kein Trainingsset</span>
+    <span class="win" id="winLabel"></span>
+  </header>
+
+  <div class="toolbar">
+    <div class="grp">
+      <span class="lbl">Ansicht</span>
+      <div class="seg" id="scaleSeg">
+        <button data-s="1d">1d</button>
+        <button data-s="4h">4h</button>
+        <button data-s="1h" class="active">1h</button>
+      </div>
+      <button id="zoomOut" title="Zeitfenster vergrößern">−</button>
+      <button id="zoomIn" title="Zeitfenster verkleinern">+</button>
+      <button id="fit" title="Gesamtes Selektionsfenster anzeigen">Gesamt</button>
+    </div>
+    <div class="grp">
+      <span class="lbl">Markiere</span>
+      <div class="seg" id="modeSeg">
+        <button data-m="start" class="active">Start</button>
+        <button data-m="mitte">Mitte</button>
+        <button data-m="ende">Ende</button>
+      </div>
+    </div>
+    <div class="grp">
+      <span class="lbl">Skala des Laufs</span>
+      <select id="runScale">
+        <option value="5m">5m</option>
+        <option value="15m">15m</option>
+        <option value="1h" selected>1h</option>
+        <option value="1d">1d</option>
+      </select>
+      <button id="addRun" class="primary">Lauf hinzufügen</button>
+      <button id="resetRun">Zurücksetzen</button>
+    </div>
+    <div class="grp">
+      <button id="exportBtn">JSON exportieren</button>
+      <button id="copyBtn">JSON kopieren</button>
+      <button id="importBtn">JSON laden</button>
+      <button id="clearAll" class="danger">Alle löschen</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+      <div class="hover" id="hover" style="display:none"></div>
+    </div>
+
+    <div class="panel">
+      <div class="sec">
+        <h2>Aktueller Lauf</h2>
+        <div class="slots">
+          <div class="slot start empty" id="slotStart"><div class="k">Start</div><div class="v">—</div></div>
+          <div class="slot ende empty" id="slotEnde"><div class="k">Ende</div><div class="v">—</div></div>
+          <div class="slot mitte empty" id="slotMitte"><div class="k">Mitte (opt.)</div><div class="v">—</div></div>
+        </div>
+        <div class="row">
+          <div class="legend">
+            <span><i style="background:var(--start)"></i>Start</span>
+            <span><i style="background:var(--mitte)"></i>Mitte</span>
+            <span><i style="background:var(--ende)"></i>Ende</span>
+          </div>
+        </div>
+        <div class="note">
+          Klick auf den Chart setzt das <b>aktive Feld</b> (Start/Mitte/Ende) auf den nächsten
+          Datenpunkt der <b>angezeigten Ansicht</b>. Zeitauflösung = Ansicht (feinste: 1h).
+          <span class="kbd">Ziehen</span> = verschieben · <span class="kbd">Rad</span> = Zeit zoomen.
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2>Läufe (<span id="runCount">0</span> / 10–20 empfohlen)</h2>
+        <div class="msg" id="msg"></div>
+      </div>
+
+      <div class="list">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Skala</th><th>Start (UTC)</th><th>Mitte (opt.)</th><th>Ende (UTC)</th><th></th>
+          </tr></thead>
+          <tbody id="runBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sec" style="border-bottom:0">
+        <h2>JSON-Vorschau (Template-Format)</h2>
+        <pre class="json" id="jsonPrev"></pre>
+      </div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+/* ===================== DATEN (eingebettet, kein Netzwerk) ===================== */
+const DATA = __DATA__;
+const WINDOW = {
+  start: 1520153600000,  // 2018-03-03
+  end:   1735689600000   // 2024-12-31
+};
+const SCALES = ["1d","4h","1h"];
+const RUN_SCALES = ["5m","15m","1h","1d"];
+const LS_KEY = "d38_markings_v1";
+
+/* ===================== UTIL ===================== */
+const $ = s => document.querySelector(s);
+function pad2(n){ return String(n).padStart(2,"0"); }
+function fmtUTC(ms){
+  const d = new Date(ms);
+  return d.getUTCFullYear()+"-"+pad2(d.getUTCMonth()+1)+"-"+pad2(d.getUTCDate())
+       +" "+pad2(d.getUTCHours())+":"+pad2(d.getUTCMinutes());
+}
+function parseUTC(str){
+  if(!str) return null;
+  const m = String(str).trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if(!m) return null;
+  return Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5]);
+}
+function nearestIdx(arr, t){ // arr: [[ts,close],...] sortiert; index des nächstgelegenen ts
+  let lo=0, hi=arr.length-1;
+  if(t <= arr[0][0]) return 0;
+  if(t >= arr[hi][0]) return hi;
+  while(lo<=hi){
+    const mid=(lo+hi)>>1;
+    if(arr[mid][0]===t) return mid;
+    if(arr[mid][0]<t) lo=mid+1; else hi=mid-1;
+  }
+  // lo = erste > t, hi = letzte < t
+  return (t-arr[hi][0] <= arr[lo][0]-t) ? hi : lo;
+}
+
+/* ===================== STATE ===================== */
+let displayScale = "1h";
+let markMode = "start";
+let curRun = { skala:"1h", start:null, mitte:null, ende:null, notiz:"" };
+let runs = [];
+let view = null;   // {t0,t1,pmin,pmax}
+let dragging = false, dragStartX=0, dragView=null, moved=false;
+
+function curSeries(){ return DATA[displayScale]; }
+
+/* ===================== CHART ===================== */
+const canvas = $("#chart"), ctx = canvas.getContext("2d");
+const PAD = { l:64, r:18, t:16, b:34 };
+let W=0,H=0,dpr=1;
+
+function resize(){
+  dpr = window.devicePixelRatio||1;
+  const r = canvas.parentElement.getBoundingClientRect();
+  W = Math.max(50, r.width); H = Math.max(50, r.height);
+  canvas.width = W*dpr; canvas.height = H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  draw();
+}
+function plotW(){ return W-PAD.l-PAD.r; }
+function plotH(){ return H-PAD.t-PAD.b; }
+function tToX(t){ return PAD.l + (t-view.t0)/(view.t1-view.t0)*plotW(); }
+function xToT(x){ return view.t0 + (x-PAD.l)/plotW()*(view.t1-view.t0); }
+function pToY(p){ return PAD.t + (view.pmax-p)/(view.pmax-view.pmin)*plotH(); }
+
+function niceTicks(min,max,n){
+  const span=max-min, step0=span/n, mag=Math.pow(10,Math.floor(Math.log10(step0)));
+  const norm=step0/mag; let step;
+  if(norm<1.5)step=1; else if(norm<3)step=2; else if(norm<7)step=5; else step=10;
+  step*=mag;
+  const out=[]; for(let v=Math.ceil(min/step)*step; v<=max+1e-9; v+=step) out.push(v);
+  return out;
+}
+function fmtTimeAxis(ms){
+  const d=new Date(ms); const span=view.t1-view.t0;
+  const day=86400000;
+  if(span> 400*day) return d.getUTCFullYear();
+  if(span> 30*day)  return (d.getUTCMonth()+1)+"."+d.getUTCFullYear();
+  return pad2(d.getUTCDate())+"."+pad2(d.getUTCMonth()+1);
+}
+function fmtPrice(p){ return p>=1000 ? (p/1000).toFixed(1)+"k" : p.toFixed(0); }
+
+function visiblePts(arr){
+  // Punkte im sichtbaren Zeitfenster, ggf. dezimiert
+  let i = nearestIdx(arr, view.t0);
+  const out=[];
+  const maxN = Math.max(2, plotW()); // ~1 Punkt pro Pixel
+  while(i<arr.length && arr[i][0]<=view.t1){
+    out.push(arr[i]); i++;
+  }
+  if(out.length>maxN){
+    const k=Math.ceil(out.length/maxN), dec=[];
+    for(let j=0;j<out.length;j+=k) dec.push(out[j]);
+    if(dec[dec.length-1]!==out[out.length-1]) dec.push(out[out.length-1]);
+    return dec;
+  }
+  return out;
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const pw=plotW(), ph=plotH();
+  // Hintergrund-Plotbereich
+  ctx.fillStyle="#0b0f14"; ctx.fillRect(PAD.l,PAD.t,pw,ph);
+
+  const arr=curSeries();
+  // Achsen + Gitter (Preis)
+  ctx.strokeStyle="#1b2530"; ctx.fillStyle="#6f7f90";
+  ctx.font="11px Segoe UI, sans-serif"; ctx.textAlign="right"; ctx.textBaseline="middle";
+  niceTicks(view.pmin,view.pmax,5).forEach(p=>{
+    const y=pToY(p);
+    ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(PAD.l+pw,y); ctx.stroke();
+    ctx.fillText(fmtPrice(p), PAD.l-8, y);
+  });
+  // Zeit-Achse
+  ctx.textAlign="center"; ctx.textBaseline="top";
+  const span=view.t1-view.t0;
+  const tTicks = niceTicks(view.t0,view.t1,7);
+  tTicks.forEach(t=>{
+    const x=tToX(t);
+    ctx.strokeStyle="#161f29";
+    ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,PAD.t+ph); ctx.stroke();
+    ctx.fillStyle="#6f7f90";
+    ctx.fillText(fmtTimeAxis(t), x, PAD.t+ph+8);
+  });
+
+  // Kurslinie (nackt)
+  const pts=visiblePts(arr);
+  if(pts.length){
+    ctx.strokeStyle="#5b8dd6"; ctx.lineWidth=1.4; ctx.beginPath();
+    let started=false;
+    for(const [t,p] of pts){
+      const x=tToX(t), y=pToY(p);
+      if(!started){ctx.moveTo(x,y);started=true;} else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    ctx.lineWidth=1;
+  }
+
+  // Committed Runs zeichnen
+  runs.forEach((r,ri)=>{
+    const col = "hsl(" + (205 + ri*22 % 120) + " 70% 62%)";
+    const marks=[];
+    const tStart=parseUTC(r.start), tMitte=parseUTC(r.mitte), tEnde=parseUTC(r.ende);
+    if(tStart!=null) marks.push([tStart,"start"]);
+    if(tMitte!=null) marks.push([tMitte,"mitte"]);
+    if(tEnde!=null) marks.push([tEnde,"ende"]);
+    if(marks.length){
+      // Verbindungslinie über den Preis der jeweiligen Marke (nahester Punkt 1h)
+      const ref = DATA["1h"];
+      const coords = marks.map(([t])=>{
+        const i=nearestIdx(ref,t); return [tToX(t), pToY(ref[i][1])];
+      }).sort((a,b)=>a[0]-b[0]);
+      ctx.strokeStyle=col; ctx.globalAlpha=0.5; ctx.lineWidth=1.5;
+      ctx.beginPath(); coords.forEach((c,i)=> i?ctx.lineTo(c[0],c[1]):ctx.moveTo(c[0],c[1])); ctx.stroke();
+      ctx.globalAlpha=1; ctx.lineWidth=1;
+      marks.forEach(([t,kind])=>{
+        const i=nearestIdx(ref,t); const x=tToX(t), y=pToY(ref[i][1]);
+        const s=kind==="ende"?-1:1;
+        ctx.fillStyle = kind==="start"?"#39c07f":kind==="mitte"?"#e0a63c":"#e06a4d";
+        if(kind==="mitte"){ ctx.beginPath(); ctx.arc(x,y,3.5,0,7); ctx.fill(); }
+        else {
+          ctx.beginPath(); ctx.moveTo(x,y-5*s); ctx.lineTo(x-4,y+5*s); ctx.lineTo(x+4,y+5*s);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle="#cfe0f2"; ctx.font="10px Segoe UI"; ctx.textAlign="center";
+        if(kind==="ende"){ ctx.textBaseline="top"; ctx.fillText(ri+1, x, y+7); }
+        else { ctx.textBaseline="bottom"; ctx.fillText(ri+1, x, y-7); }
+      });
+    }
+  });
+
+  // Aktueller Lauf (Markierungen)
+  drawCurMark();
+}
+function drawCurMark(){
+  const ref = DATA[displayScale];
+  [["start",curRun.start],["mitte",curRun.mitte],["ende",curRun.ende]].forEach(([kind,t])=>{
+    if(t==null) return;
+    const i=nearestIdx(ref,t); const x=tToX(t), y=pToY(ref[i][1]);
+    ctx.strokeStyle="#ffffff"; ctx.setLineDash([3,3]); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,PAD.t+plotH()); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = kind==="start"?"#39c07f":kind==="mitte"?"#e0a63c":"#e06a4d";
+    ctx.beginPath(); ctx.arc(x,y,5,0,7); ctx.fill();
+    ctx.strokeStyle="#fff"; ctx.stroke();
+  });
+}
+
+/* ===================== INTERACTION ===================== */
+function fitView(){
+  const arr=curSeries();
+  let t0=arr[0][0], t1=arr[arr.length-1][0];
+  let pmin=Infinity, pmax=-Infinity;
+  for(const [t,p] of arr){ if(p<pmin)pmin=p; if(p>pmax)pmax=p; }
+  const padp=(pmax-pmin)*0.08 || pmax*0.02;
+  view={t0,t1,pmin:pmin-padp,pmax:pmax+padp};
+  draw();
+}
+function zoomAt(factor, cx){
+  const tcenter = cx!=null ? xToT(cx) : (view.t0+view.t1)/2;
+  let t0=tcenter-(tcenter-view.t0)*factor, t1=tcenter+(view.t1-tcenter)*factor;
+  const minSpan=3600*1000*6; // 6h
+  if(t1-t0<minSpan){ const c=(t0+t1)/2; t0=c-minSpan/2; t1=c+minSpan/2; }
+  view.t0=t0; view.t1=t1; draw();
+}
+function autoY(){
+  const arr=curSeries(); let pmin=Infinity,pmax=-Infinity;
+  for(const [t,p] of arr){ if(t<view.t0||t>view.t1)continue; if(p<pmin)pmin=p; if(p>pmax)pmax=p; }
+  if(pmin===Infinity){ for(const [t,p] of arr){ if(p<pmin)pmin=p; if(p>pmax)pmax=p; } }
+  const padp=(pmax-pmin)*0.08 || pmax*0.02; view.pmin=pmin-padp; view.pmax=pmax+padp;
+}
+function localXY(e){
+  const r=canvas.getBoundingClientRect();
+  return [e.clientX-r.left, e.clientY-r.top];
+}
+canvas.addEventListener("mousemove", e=>{
+  const [x,y]=localXY(e);
+  if(dragging){
+    const dt=(dragStartX-x)/plotW()*(dragView.t1-dragView.t0);
+    view.t0=dragView.t0+dt; view.t1=dragView.t1+dt; moved=true; draw(); return;
+  }
+  if(x<PAD.l||x>W-PAD.r||y<PAD.t||y>H-PAD.b){ $("#hover").style.display="none"; return; }
+  const t=xToT(x), arr=curSeries(), i=nearestIdx(arr,t);
+  const [ts,p]=arr[i];
+  $("#hover").style.display="block";
+  $("#hover").textContent=fmtUTC(ts)+"  ·  "+p.toFixed(2)+"  ("+displayScale+")";
+});
+canvas.addEventListener("mouseleave", ()=>{ $("#hover").style.display="none"; });
+canvas.addEventListener("mousedown", e=>{
+  const [x]=localXY(e);
+  if(x>=PAD.l && x<=W-PAD.r){
+    dragging=true; dragStartX=x; dragView={t0:view.t0,t1:view.t1}; moved=false;
+    canvas.style.cursor="grabbing";
+  }
+});
+window.addEventListener("mouseup", e=>{
+  const wasDrag=dragging;
+  dragging=false; canvas.style.cursor="crosshair";
+  if(moved) return; // war Pan, kein Mark-Klick
+  if(!wasDrag) return; // mousedown war außerhalb des Plots
+  // Klick = Markierung (reines Down/Up ohne Bewegung)
+  const [x,y]=localXY(e);
+  if(x<PAD.l||x>W-PAD.r||y<PAD.t||y>H-PAD.b) return;
+  const t=xToT(x), arr=curSeries(), i=nearestIdx(arr,t);
+  placeMark(arr[i][0]);
+});
+canvas.addEventListener("wheel", e=>{
+  e.preventDefault();
+  const [x]=localXY(e);
+  zoomAt(e.deltaY>0?1.18:1/1.18, x);
+  autoY(); draw();
+},{passive:false});
+
+/* ===================== MARKING ===================== */
+function placeMark(ts){
+  curRun[markMode]=ts;
+  // Ende/Start sortierung prüfen (nur Warnung)
+  if(curRun.start!=null && curRun.ende!=null && curRun.start>curRun.ende){
+    // Ende vor Start — erlauben, aber markieren
+  }
+  syncRunUI();
+  draw();
+}
+function syncRunUI(){
+  const map={start:"#slotStart",mitte:"#slotMitte",ende:"#slotEnde"};
+  for(const k of ["start","mitte","ende"]){
+    const el=$(map[k]); const v=curRun[k];
+    el.classList.toggle("empty", v==null);
+    el.querySelector(".v").textContent = v==null?"—":fmtUTC(v);
+  }
+  updateValidation();
+  updateJsonPreview();
+}
+function addRun(){
+  if(curRun.start==null||curRun.ende==null){
+    flashMsg("err","Start und Ende sind Pflicht (Mitte optional)."); return;
+  }
+  const r={ skala:$("#runScale").value,
+    start:fmtUTC(curRun.start), mitte:curRun.mitte==null?null:fmtUTC(curRun.mitte),
+    ende:fmtUTC(curRun.ende), notiz:curRun.notiz||null };
+  runs.push(r);
+  curRun={ skala:$("#runScale").value, start:null,mitte:null,ende:null,notiz:"" };
+  renderAll();
+}
+function resetRun(){ curRun={ skala:$("#runScale").value,start:null,mitte:null,ende:null,notiz:"" }; syncRunUI(); draw(); }
+
+/* ===================== LIST / TABLE ===================== */
+function renderList(){
+  const body=$("#runBody"); body.innerHTML="";
+  $("#runCount").textContent=runs.length;
+  runs.forEach((r,i)=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=
+      `<td>${i+1}</td>`+
+      `<td><select data-f="skala">${RUN_SCALES.map(s=>`<option ${s===r.skala?"selected":""}>${s}</option>`).join("")}</select></td>`+
+      `<td><input data-f="start" value="${r.start}"></td>`+
+      `<td><input data-f="mitte" value="${r.mitte||""}" placeholder="—"></td>`+
+      `<td><input data-f="ende" value="${r.ende}"></td>`+
+      `<td><button class="del" title="Löschen">✕</button></td>`;
+    tr.querySelectorAll("input,select").forEach(el=>{
+      el.addEventListener("change",()=>{
+        const f=el.dataset.f;
+        if(f==="skala"){ r.skala=el.value; }
+        else if(f==="mitte"){ r.mitte=el.value?parseUTC(el.value):null; if(r.mitte==null)r.mitte=null; }
+        else { r[f]=el.value.trim(); }
+        renderAll();
+      });
+    });
+    tr.querySelector(".del").addEventListener("click",()=>{ runs.splice(i,1); renderAll(); });
+    body.appendChild(tr);
+  });
+  if(!runs.length){
+    body.innerHTML=`<tr><td colspan="6" style="color:#54606e;padding:14px">Noch keine Läufe. Klick auf den Chart setzt Start/Mitte/Ende, dann „Lauf hinzufügen".</td></tr>`;
+  }
+  updateValidation();
+}
+function updateValidation(){
+  const m=$("#msg"); let cls="ok", txt="";
+  if(runs.length===0){ m.className="msg"; m.textContent=""; return; }
+  const issues=[];
+  runs.forEach((r,i)=>{
+    const s=parseUTC(r.start), e=parseUTC(r.ende);
+    if(s==null||e==null) issues.push(`#${i+1}: ungültige Zeit`);
+    else if(e<s) issues.push(`#${i+1}: Ende vor Start`);
+    else if(s<WINDOW.start||e>WINDOW.end) issues.push(`#${i+1}: außerhalb Selektionsfenster`);
+  });
+  if(runs.length<10) issues.push(`nur ${runs.length} Läufe (empfohlen 10–20)`);
+  if(runs.length>20) issues.push(`${runs.length} Läufe (empfohlen 10–20)`);
+  if(issues.length){ m.className="msg warn"; m.textContent="⚠ "+issues.join(" · "); }
+  else { m.className="msg ok"; m.textContent="✓ "+runs.length+" Läufe, alle im Fenster 2018-03→2024-12."; }
+}
+let flashT=null;
+function flashMsg(cls,txt){
+  const m=$("#msg"); m.className="msg "+cls; m.textContent=txt;
+  clearTimeout(flashT); flashT=setTimeout(()=>{updateValidation();},4000);
+}
+
+/* ===================== JSON ===================== */
+function exportJSON(){
+  const out=runs.map((r,i)=>({nr:i+1, skala:r.skala, start:r.start, mitte:r.mitte||null, ende:r.ende, notiz:r.notiz||null}));
+  return JSON.stringify(out,null,2);
+}
+function updateJsonPreview(){ $("#jsonPrev").textContent = exportJSON(); }
+function exportFile(){
+  if(!runs.length){ flashMsg("err","Nichts zu exportieren."); return; }
+  const blob=new Blob([exportJSON()],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="d38-markings.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(a.href);
+}
+function copyJSON(){
+  if(!runs.length){ flashMsg("err","Nichts zu kopieren."); return; }
+  navigator.clipboard.writeText(exportJSON())
+    .then(()=>flashMsg("ok","JSON in Zwischenablage kopiert."))
+    .catch(()=>{ $("#jsonPrev").select(); flashMsg("warn","Kopieren manuell (Feld ist markiert)."); });
+}
+function importJSON(text){
+  try{
+    const arr=JSON.parse(text);
+    if(!Array.isArray(arr)) throw new Error("kein Array");
+    runs=arr.map(r=>({
+      skala: RUN_SCALES.includes(r.skala)?r.skala:"1h",
+      start: r.start||null,
+      mitte: r.mitte||null,
+      ende: r.ende||null,
+      notiz: r.notiz||null
+    }));
+    renderAll(); flashMsg("ok","Importiert: "+runs.length+" Läufe.");
+  }catch(err){ flashMsg("err","Import-Fehler: "+err.message); }
+}
+
+/* ===================== PERSISTENCE ===================== */
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({runs,displayScale,markMode})); }catch(e){} }
+function load(){
+  try{
+    const raw=localStorage.getItem(LS_KEY); if(!raw) return;
+    const o=JSON.parse(raw);
+    if(Array.isArray(o.runs)) runs=o.runs;
+    if(SCALES.includes(o.displayScale)) displayScale=o.displayScale;
+    if(["start","mitte","ende"].includes(o.markMode)) markMode=o.markMode;
+    syncSegs();
+  }catch(e){}
+}
+function renderAll(){ save(); renderList(); updateJsonPreview(); syncRunUI(); draw(); }
+
+/* ===================== WIRING ===================== */
+function syncSegs(){
+  document.querySelectorAll("#scaleSeg button").forEach(b=>b.classList.toggle("active",b.dataset.s===displayScale));
+  document.querySelectorAll("#modeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.m===markMode));
+}
+$("#scaleSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  displayScale=b.dataset.s; fitView(); save(); syncSegs(); draw();
+});
+$("#modeSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  markMode=b.dataset.m; save(); syncSegs();
+});
+$("#zoomIn").addEventListener("click",()=>{ zoomAt(1/1.35); autoY(); draw(); });
+$("#zoomOut").addEventListener("click",()=>{ zoomAt(1.35); autoY(); draw(); });
+$("#fit").addEventListener("click",fitView);
+$("#addRun").addEventListener("click",addRun);
+$("#resetRun").addEventListener("click",resetRun);
+$("#exportBtn").addEventListener("click",exportFile);
+$("#copyBtn").addEventListener("click",copyJSON);
+$("#importBtn").addEventListener("click",()=>$("#importFile").click());
+$("#importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader(); rd.onload=()=>importJSON(rd.result); rd.readAsText(f);
+  e.target.value="";
+});
+$("#clearAll").addEventListener("click",()=>{
+  if(!runs.length) return;
+  if(confirm("Wirklich ALLE "+runs.length+" Läufe löschen?")){ runs=[]; renderAll(); }
+});
+window.addEventListener("resize",resize);
+
+/* ===================== INIT ===================== */
+$("#winLabel").textContent="Selektionsfenster: "+fmtUTC(WINDOW.start)+"  →  "+fmtUTC(WINDOW.end)+" (UTC, nie OOS 2025/26)";
+load();
+$("#runScale").value = curRun.skala || "1h";
+syncSegs();
+renderList();
+syncRunUI();
+fitView();
+resize();
+</script>
+</body>
+</html>

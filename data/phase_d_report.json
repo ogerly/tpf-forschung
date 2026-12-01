@@ -1,0 +1,594 @@
+{
+ "dev": {
+  "n_tps": 3175,
+  "n_legs": 3174,
+  "n_sel_rows": 3576817,
+  "n_open": {
+   "leading": 0,
+   "trailing": 1879
+  },
+  "cells": {
+   "amp_q50": {
+    "pinball_m1": 0.01018728938381299,
+    "pinball_m0": 0.016419290529442625,
+    "gain": 0.006232001145629634,
+    "coverage_overall": 0.5025775710638817,
+    "fit_s": 373.7,
+    "coverage_per_year": {
+     "2018": 0.4928236203256936,
+     "2019": 0.5012332103940929,
+     "2020": 0.5091561645294674,
+     "2021": 0.4979975486411733,
+     "2022": 0.5034817351598173,
+     "2023": 0.5187128938955701,
+     "2024": 0.4927747419550698
+    },
+    "primary": false
+   },
+   "dur_q50": {
+    "pinball_m1": 388.272723719472,
+    "pinball_m0": 649.9110549775013,
+    "gain": 261.63833125802927,
+    "coverage_overall": 0.5032661721301369,
+    "fit_s": 366.5,
+    "coverage_per_year": {
+     "2018": 0.5120603701749096,
+     "2019": 0.5089608197985629,
+     "2020": 0.4993875602454324,
+     "2021": 0.5208375031213842,
+     "2022": 0.5014421613394217,
+     "2023": 0.4901297762216471,
+     "2024": 0.49182035519125683
+    },
+    "primary": false
+   }
+  },
+  "elapsed_s": 746.1
+ },
+ "selection": {
+  "k1": {
+   "n_tps": 1010,
+   "n_legs": 1009,
+   "n_sel_rows": 3576817,
+   "n_oos_rows": 984240,
+   "n_open": {
+    "leading": 0,
+    "trailing": 7699
+   },
+   "frac": 0.03066922939132205,
+   "sigma_sel": 0.03066922939132205,
+   "fee_share_sel_D36": 0.974218697797511,
+   "base_rate": {
+    "share_up_rows": 0.530960907421319,
+    "mean_amp_up": 0.1012782803997892,
+    "mean_amp_down": 0.09124264979182262,
+    "mean_dur_h_up": 74.51314086126249,
+    "mean_dur_h_down": 79.1059932930671
+   },
+   "outliers": {
+    "rule": "Amp > p99 (45.92 %) ODER Dauer > 3.0× Median (60.0 h) — Phase-C-Regel",
+    "n_outlier_legs": 87,
+    "sel_row_share": 0.26107737689683314
+   },
+   "outlier_split_k3_p50": null,
+   "regime_edges_sigma": [
+    0.021331,
+    0.031383
+   ],
+   "n_sigma_warmup_rows_excluded": 0,
+   "cells": {
+    "k1_amp_q50": {
+     "pinball_m1": 0.014010932687325537,
+     "pinball_m0": 0.026195462751353666,
+     "gain": 0.012184530064028129,
+     "coverage_overall": 0.502043576733168,
+     "fit_s": 367.8,
+     "coverage_per_year": {
+      "2018": 0.48369882765379973,
+      "2019": 0.5071281851571866,
+      "2020": 0.5045742782911029,
+      "2021": 0.4768960383677686,
+      "2022": 0.497425799086758,
+      "2023": 0.5304650631755213,
+      "2024": 0.5105362021857923
+     },
+     "coverage_per_regime_vol": {
+      "low": 0.4915630949274529,
+      "mid": 0.5017321384234437,
+      "high": 0.5128269402633463
+     },
+     "target": "amp",
+     "quantile": 0.5,
+     "k": 1,
+     "primary": false
+    },
+    "k1_dur_q50": {
+     "pinball_m1": 748.0587756492893,
+     "pinball_m0": 1256.3414397860347,
+     "gain": 508.28266413674544,
+     "coverage_overall": 0.5048538966349131,
+     "fit_s": 351.6,
+     "coverage_per_year": {
+      "2018": 0.4900388268998794,
+      "2019": 0.502777586878336,
+      "2020": 0.5024839947809482,
+      "2021": 0.5185920126875928,
+      "2022": 0.5427264079147641,
+      "2023": 0.4962722636626579,
+      "2024": 0.47832612325440194
+     },
+     "coverage_per_regime_vol": {
+      "low": 0.4860011394079945,
+      "mid": 0.5236694828245684,
+      "high": 0.5048859743695936
+     },
+     "target": "dur",
+     "quantile": 0.5,
+     "k": 1,
+     "primary": false
+    }
+   },
+   "elapsed_s": 724.1
+  },
+  "k2": {
+   "n_tps": 486,
+   "n_legs": 485,
+   "n_sel_rows": 3576817,
+   "n_oos_rows": 968400,
+   "n_open": {
+    "leading": 0,
+    "trailing": 23539
+   },
+   "frac": 0.0613384587826441,
+   "sigma_sel": 0.03066922939132205,
+   "fee_share_sel_D36": 0.9880617319812559,
+   "base_rate": {
+    "share_up_rows": 0.5613040868459304,
+    "mean_amp_up": 0.1760614207093718,
+    "mean_amp_down": 0.12635360264699716,
+    "mean_dur_h_up": 187.4210795169089,
+    "mean_dur_h_down": 159.4797172646076
+   },
+   "outliers": {
+    "rule": "Amp > p99 (80.25 %) ODER Dauer > 3.0× Median (108.0 h) — Phase-C-Regel",
+    "n_outlier_legs": 54,
+    "sel_row_share": 0.38372580984713506
+   },
+   "outlier_split_k3_p50": null,
+   "regime_edges_sigma": [
+    0.021331,
+    0.031383
+   ],
+   "n_sigma_warmup_rows_excluded": 0,
+   "cells": {
+    "k2_amp_q50": {
+     "pinball_m1": 0.016831110042595892,
+     "pinball_m0": 0.039401552619133834,
+     "gain": 0.022570442576537942,
+     "coverage_overall": 0.5073057973052577,
+     "fit_s": 383.5,
+     "coverage_per_year": {
+      "2018": 0.48391557976477684,
+      "2019": 0.5403924128925847,
+      "2020": 0.4836086776246467,
+      "2021": 0.48003743754848865,
+      "2022": 0.4932515220700152,
+      "2023": 0.5613906226214036,
+      "2024": 0.5041268214936248
+     },
+     "coverage_per_regime_vol": {
+      "low": 0.4955770329580894,
+      "mid": 0.5056091087833259,
+      "high": 0.520720957879011
+     },
+     "target": "amp",
+     "quantile": 0.5,
+     "k": 2,
+     "primary": false
+    },
+    "k2_dur_q50": {
+     "pinball_m1": 1167.0953156508904,
+     "pinball_m0": 2693.075467547722,
+     "gain": 1525.9801518968316,
+     "coverage_overall": 0.5066979943340685,
+     "fit_s": 385.1,
+     "coverage_per_year": {
+      "2018": 0.5117375980096501,
+      "2019": 0.5278140486717217,
+      "2020": 0.4997070940304242,
+      "2021": 0.5206221037843567,
+      "2022": 0.5132496194824961,
+      "2023": 0.5101556553508906,
+      "2024": 0.46478445658773526
+     },
+     "coverage_per_regime_vol": {
+      "low": 0.5081558287263382,
+      "mid": 0.5114983794230343,
+      "high": 0.5004434935555104
+     },
+     "target": "dur",
+     "quantile": 0.5,
+     "k": 2,
+     "primary": false
+    }
+   },
+   "elapsed_s": 772.8
+  },
+  "k3": {
+   "n_tps": 305,
+   "n_legs": 304,
+   "n_sel_rows": 3576817,
+   "n_oos_rows": 905040,
+   "n_open": {
+    "leading": 0,
+    "trailing": 86899
+   },
+   "frac": 0.09200768817396615,
+   "sigma_sel": 0.03066922939132205,
+   "fee_share_sel_D36": 0.9914348427666274,
+   "base_rate": {
+    "share_up_rows": 0.5570768647096007,
+    "mean_amp_up": 0.25392352313247346,
+    "mean_amp_down": 0.1539553229150091,
+    "mean_dur_h_up": 316.3879235710942,
+    "mean_dur_h_down": 243.6302616371733
+   },
+   "outliers": {
+    "rule": "Amp > p99 (100.03 %) ODER Dauer > 3.0× Median (168.0 h) — Phase-C-Regel",
+    "n_outlier_legs": 39,
+    "sel_row_share": 0.40446044625710514
+   },
+   "outlier_split_k3_p50": {
+    "amp": {
+     "pinball_m1": 0.01498349390052473,
+     "pinball_m0": 0.03785686142119664,
+     "gain": 0.022873367520671907,
+     "n_rows_core": 2130136,
+     "n_rows_out": 1446681
+    },
+    "dur": {
+     "pinball_m1": 963.0188820240651,
+     "pinball_m0": 2389.6755241048863,
+     "gain": 1426.6566420808213,
+     "n_rows_core": 2130136,
+     "n_rows_out": 1446681
+    }
+   },
+   "regime_edges_sigma": [
+    0.021331,
+    0.031383
+   ],
+   "n_sigma_warmup_rows_excluded": 0,
+   "cells": {
+    "k3_amp_q50": {
+     "pinball_m1": 0.01702416771047219,
+     "pinball_m0": 0.049597042356960885,
+     "gain": 0.0325728746464887,
+     "coverage_overall": 0.5039245787525612,
+     "fit_s": 405.1,
+     "coverage_per_year": {
+      "2018": 0.5109813216224367,
+      "2019": 0.5351560412037355,
+      "2020": 0.4654389975768688,
+      "2021": 0.47176457805557304,
+      "2022": 0.47168569254185694,
+      "2023": 0.5524984776982798,
+      "2024": 0.5213209623557984
+     },
+     "coverage_per_regime_vol": {
+      "low": 0.49549480763889997,
+      "mid": 0.500201313908778,
+      "high": 0.516068886537749
+     },
+     "target": "amp",
+     "quantile": 0.5,
+     "k": 3,
+     "primary": true
+    },
+    "k3_dur_q50": {
+     "pinball_m1": 1442.1725776192097,
+     "pinball_m0": 4019.448933688794,
+     "gain": 2577.2763560695844,
+     "coverage_overall": 0.5052363595901048,
+     "fit_s": 393.5,
+     "coverage_per_year": {
+      "2018": 0.5291107509047045,
+      "2019": 0.5220030696630243,
+      "2020": 0.47071130502923353,
+      "2021": 0.5058567651594431,
+      "2022": 0.504337899543379,
+      "2023": 0.47700182676206426,
+      "2024": 0.5322176684881603
+     },
+     "coverage_per_regime_vol": {
+      "low": 0.516602382688382,
+      "mid": 0.5100933761013549,
+      "high": 0.4890250016348061
+     },
+     "target": "dur",
+     "quantile": 0.5,
+     "k": 3,
+     "primary": true
+    }
+   },
+   "elapsed_s": 842.8
+  }
+ },
+ "nulls": {
+  "primary_cell": "k3 × q50 × M1 (Claim nur hier)",
+  "gain_observed": {
+   "amp": 0.032573,
+   "dur": 2577.276356
+  },
+  "block": {
+   "n_draws": 20,
+   "block_ms": 21600000,
+   "block_rows": 360,
+   "gains": {
+    "amp": [
+     0.005082,
+     0.004934,
+     0.004941,
+     0.00482,
+     0.004593,
+     0.004637,
+     0.005071,
+     0.004778,
+     0.004618,
+     0.003784,
+     0.004116,
+     0.004674,
+     0.004326,
+     0.004818,
+     0.004363,
+     0.004636,
+     0.004406,
+     0.004695,
+     0.004873,
+     0.004536
+    ],
+    "dur": [
+     490.236668,
+     360.564267,
+     451.756235,
+     452.140721,
+     435.830921,
+     424.262504,
+     353.906816,
+     445.836481,
+     452.158225,
+     430.495111,
+     480.556315,
+     480.692719,
+     498.784984,
+     432.065426,
+     399.389668,
+     401.038219,
+     471.904986,
+     511.519745,
+     459.390049,
+     475.031519
+    ]
+   },
+   "empirical_p": {
+    "amp": {
+     "p": 0.0,
+     "n_draws": 20,
+     "p10": 0.004305,
+     "p50": 0.004656,
+     "p90": 0.004954
+    },
+    "dur": {
+     "p": 0.0,
+     "n_draws": 20,
+     "p10": 395.507128,
+     "p50": 451.948478,
+     "p90": 491.091499
+    }
+   }
+  },
+  "garch": {
+   "n_draws": 10,
+   "params": {
+    "w": 6.853361969191097e-05,
+    "a": 0.11496387140502926,
+    "b": 0.8394134445417352,
+    "fit_window": "12h-Selektions-Retours, Subsample 100k um Selektionsmitte (Seed 42+b)"
+   },
+   "gains": {
+    "amp": [
+     0.022332,
+     0.019574,
+     0.019754,
+     0.024394,
+     0.02268,
+     0.019134,
+     0.020924,
+     0.017036,
+     0.017858,
+     0.033802
+    ],
+    "dur": [
+     1468.560699,
+     1351.725094,
+     1290.5829,
+     1522.014521,
+     1300.512749,
+     1192.10888,
+     1340.050974,
+     1262.852428,
+     1148.459905,
+     1608.655342
+    ]
+   },
+   "empirical_p": {
+    "amp": {
+     "p": 0.1,
+     "n_draws": 10,
+     "p10": 0.017776,
+     "p50": 0.020339,
+     "p90": 0.025335
+    },
+    "dur": {
+     "p": 0.0,
+     "n_draws": 10,
+     "p10": 1187.743982,
+     "p50": 1320.281862,
+     "p90": 1530.678603
+    }
+   }
+  },
+  "note": "Spreizung p10–p90 der Null-Gains = Null-Sensitivität (F-R4-3-Muster); Budget: 1 Ziehung = 4 ML-Refits (M0+M1 × 2 Zielgrößen), Compute-gebunden",
+  "elapsed_s": 20920.1
+ },
+ "meta": {
+  "tool": "phase_d_modeling.py (WP-014 §2 Phase-D-Vorregistrierung; kanonisch F-R4-2 = kaskade_a0a.zigzag)",
+  "date_utc": "2026-11-22 03:10",
+  "mode": "full",
+  "spec": [
+   "WP-014 §2 (Vorregistrierung) + §4 (Entscheidungen 2026-11-17)",
+   "WH-001 v1.11 §4.6 (Lauf-Achse, primäre M4-Achse)",
+   "LTM #48 (C/D-Grünlicht, 6 Bedingungen)"
+  ],
+  "decisions_user_2026_11_17": {
+   "4.1_quantiles": "p50 (p50 primär)",
+   "4.2_models": "M1 = Histogram-Gradienten-Quantil (einziges gezähltes Modell); M0 = M1-Familie/4 Preis-Features (Grundlinie, nicht gezählt)",
+   "4.3_count_rule": "Restweg + Restdauer gezählt → 3 × 2 × 1 × 1 = 6 Zellen (12h)",
+   "4.4_green_light": "Selektionslauf (OOS = separates Grünlicht, D-21)"
+  },
+  "registry_status": "PRÄREGISTRIERT (Phase C, 2026-11-16); Änderungen NUR mit Nutzer + neuer Vorregistrierung",
+  "selection_window": {
+   "start_utc": "2018-03-04 08:53",
+   "end_utc_excl": "2025-01-01 00:00",
+   "oos": "2025-01-01 → Datenende, unangetastet (D-21), OOS-Pass = separates Grünlicht"
+  },
+  "null_mechanics_fixed": {
+   "block": "Labels in Blöcken ≤ 6 h (360 Master-Zeilen) permutiert, Features bleiben, M0+M1 neu",
+   "garch": "GARCH(1,1) auf 12h-Selektions-Retours; Läufe/Labels/M0/Kreuzungsalter/M2-Features von Grund auf neu (gleiche Codepfade)",
+   "draws": "B_block = 20, B_garch = 10 (Budget: 1 Ziehung = 4 ML-Refits ≈ 12 min)",
+   "empirical_p": "Anteil Null-Ziehungen mit Gain ≥ beobachtetem Gain (Primärzelle k3×p50, je Zielgröße)"
+  },
+  "primary_cell": "k3 × p50 × {Restweg, Restdauer} × M1 (Claim nur hier, VOR OOS fixiert)",
+  "data_files": {
+   "out/eth_m2/S_total.npy": "f860b6dafc7bb42c6337a2f61a66460c12da02f34a573884529add9cbc7e1bb6",
+   "out/eth_m2/times.npy": "24ff83cf5b1a1d2a646035c20975b44bd621b98aeb94da401b7d874070c9e03a",
+   "data/ETHUSDT_12h.npy": "eca4a64c0c62b488aa9be331b6c846d5239849bb05cb33daae89d33ea67d0a21",
+   "data/ETHUSDT_1h.npy": "6a6baea4d71ca4d14792d56868f7e49a185b1afa00d5973f2b85124e0dba62bd",
+   "data/ETHUSDT_1m.npy (GARCH-Null)": "7b2486fc639a9964eb17b9300dfa09a6f63c47d164182d0dde884b8a11ef9551"
+  },
+  "self_tests": {
+   "n_ok": 21,
+   "n_total": 21,
+   "all_ok": true,
+   "details": [
+    {
+     "name": "t1_zigzag_known",
+     "ok": true,
+     "detail": "[np.int64(2), np.int64(4)]/[np.int8(1), np.int8(-1)]"
+    },
+    {
+     "name": "t2_pinball_p50",
+     "ok": true,
+     "detail": "0.5"
+    },
+    {
+     "name": "t2b_pinball_p90_over",
+     "ok": true,
+     "detail": "0.45"
+    },
+    {
+     "name": "t2c_pinball_under",
+     "ok": true,
+     "detail": "0.09999999999999998"
+    },
+    {
+     "name": "t3_label_amp",
+     "ok": true,
+     "detail": "up p_end/p_t−1 · down 1−p_end/p_t"
+    },
+    {
+     "name": "t3b_label_dur",
+     "ok": true,
+     "detail": "[np.float64(180.0), np.float64(120.0)]"
+    },
+    {
+     "name": "t4_crossing_age",
+     "ok": true,
+     "detail": "3.0"
+    },
+    {
+     "name": "t4b_crossing_age_zero",
+     "ok": true,
+     "detail": "0.0"
+    },
+    {
+     "name": "t4c_crossing_nan",
+     "ok": true,
+     "detail": "nan"
+    },
+    {
+     "name": "t5_sigma",
+     "ok": true,
+     "detail": "0.010170952554312168 vs 0.010170952554312154"
+    },
+    {
+     "name": "t5b_sigma_nan",
+     "ok": true,
+     "detail": "nan"
+    },
+    {
+     "name": "t6_dd_up",
+     "ok": true,
+     "detail": "[np.float64(0.0), np.float64(0.0), np.float64(0.045454545454545414), np.float64(0.0)]"
+    },
+    {
+     "name": "t6b_dd_dn",
+     "ok": true,
+     "detail": "[np.float64(0.0), np.float64(0.0), np.float64(0.052631578947368474), np.float64(0.0)]"
+    },
+    {
+     "name": "t7_perm_blocks",
+     "ok": true,
+     "detail": "Länge/Multimenge/Block-Kontiguität"
+    },
+    {
+     "name": "t9_matrix_rows",
+     "ok": true,
+     "detail": "t_rows=4568756 vs S=4568756"
+    },
+    {
+     "name": "t9b_matrix_start",
+     "ok": true,
+     "detail": "2018-03-11 00:00"
+    },
+    {
+     "name": "t9c_matrix_finite",
+     "ok": true,
+     "detail": "10k Stichprobe-Zeilen alle endlich"
+    },
+    {
+     "name": "t10_gain_positive",
+     "ok": true,
+     "detail": "gain = 1.57176"
+    },
+    {
+     "name": "t11_garch_params",
+     "ok": true,
+     "detail": "w=6.85e-05 a=0.115 b=0.839"
+    },
+    {
+     "name": "t11b_garch_sim",
+     "ok": true,
+     "detail": "mean=-0.0005"
+    },
+    {
+     "name": "t12_determinism",
+     "ok": true,
+     "detail": "n_sel=3576817"
+    }
+   ]
+  },
+  "determinism": "OK (Seed 42, OMP=1, kein RNG im Datenpfad; t12 = Doppel-Lauf bit-identisch)",
+  "elapsed_total_s": 24149.2
+ }
+}

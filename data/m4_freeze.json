@@ -1,0 +1,155 @@
+{
+ "version": "m4-v1.0",
+ "created_utc": "2026-11-23T20:19:56Z",
+ "wp": "WP-024 (Vorregistrierung) · WP-023 (Freigabe) · WP-021 (Freeze v1.0)",
+ "data_basis": "trainiert auf Freeze v1.0, af72229d060e8ca7bfe34402fd4ea6dc77779884dd2d22bf3fbba13925cc1e2a",
+ "git_commit": "860f6346b7d7818270bcb92f5aca825d21db34e8",
+ "model": {
+  "family": "HistGradientBoostingRegressor(loss='quantile')",
+  "params": {
+   "max_iter": 100,
+   "max_leaf_nodes": 31,
+   "max_bins": 255,
+   "random_state": 42,
+   "early_stopping": false
+  },
+  "quantile": 0.5,
+  "cells": "k3 × p50 × {amp, dur} — 12h-Hauptskala (Primärzellen, WP-014 §2)",
+  "features_m1": 391,
+  "features_m0": 4,
+  "train_window": {
+   "start_utc": "2018-03-04 08:53",
+   "end_utc_excl": "2025-01-01 00:00",
+   "note": "SELEKTIONSFENSTER — kein OOS (D-21); Endeval = Live-Shadow-2027 (D-45a)"
+  }
+ },
+ "data_files": {
+  "out/m2/S_total.npy": "862bcbd2e6aaa6bdc7bb6cfdae29f053cd92d15ba604aac01174fa2935d44d0e",
+  "out/m2/times.npy": "3dcd6617597b662b501c0a7fb623fca408183185f3600088fcb18b706fed84a2"
+ },
+ "results": {
+  "amp": {
+   "pinball_m1": 0.013650354213474025,
+   "pinball_m0": 0.04159772240537524,
+   "gain": 0.02794736819190121,
+   "coverage_overall": 0.5037280352894766,
+   "fit_s_total": 1384.4
+  },
+  "dur": {
+   "pinball_m1": 1631.5612184070417,
+   "pinball_m0": 4335.205796230464,
+   "gain": 2703.644577823423,
+   "coverage_overall": 0.5065534524131372,
+   "fit_s_total": 1792.5
+  }
+ },
+ "artifacts": {
+  "m4_m1_amp_q50_joblib": {
+   "path": "out/m4_model/m4_m1_amp_q50.joblib",
+   "sha256": "12915b0b0c401d30bc31b1d204dd0a0b87b2c40e56fdfe81795608057e9c69a5"
+  },
+  "m4_m1_amp_q50_onnx": {
+   "path": "out/m4_model/m4_m1_amp_q50.onnx",
+   "sha256": "31e6d52cf97707d0d58d2d959e237bf39fb323f161cfd9606898adc182164fb1"
+  },
+  "m4_m0_amp_q50_joblib": {
+   "path": "out/m4_model/m4_m0_amp_q50.joblib",
+   "sha256": "fdbc0695ff458cce9a8ae3939a3497b7a9a19b2ee2e68c9846872bd3b9d62dd2"
+  },
+  "m4_m0_amp_q50_onnx": {
+   "path": "out/m4_model/m4_m0_amp_q50.onnx",
+   "sha256": "1ec07f1b42548355a52333b625fb18e98ddc45963422bc79cf2ec8b50e3b2385"
+  },
+  "m4_m1_dur_q50_joblib": {
+   "path": "out/m4_model/m4_m1_dur_q50.joblib",
+   "sha256": "08adcd57782739c505d5e69e649053962bebbdf820d8e825c9377b5f7d5ffed8"
+  },
+  "m4_m1_dur_q50_onnx": {
+   "path": "out/m4_model/m4_m1_dur_q50.onnx",
+   "sha256": "3a922188eee01f14d17f56fbb5ce20aaf999401e16469a6c5547be43c64fbb66"
+  },
+  "m4_m0_dur_q50_joblib": {
+   "path": "out/m4_model/m4_m0_dur_q50.joblib",
+   "sha256": "2173acc04312f3d8156a58165846b6dc0591d1e7389954d0d11500f8a87ca2e3"
+  },
+  "m4_m0_dur_q50_onnx": {
+   "path": "out/m4_model/m4_m0_dur_q50.onnx",
+   "sha256": "b96ce78d5719b10f8b2fad1eedf491f36854bdf3a25165cb60d8f1d20ab5589d"
+  },
+  "infer_m4_py": {
+   "path": "out/m4_model/infer_m4.py",
+   "sha256": "419e84cf2f766096eb27e99d385412341682932f0d1f575262b22fad1d2d8c03"
+  },
+  "m4_features_json": {
+   "path": "out/m4_model/m4_features.json",
+   "sha256": "e44651d7e7d40692ceba9c03caaa683331493ce8dac9e84209558a8eab3a10de"
+  }
+ },
+ "self_tests": {
+  "n_ok": 11,
+  "n_total": 11,
+  "details": [
+   {
+    "name": "t1_wertidentitaet_amp",
+    "ok": true,
+    "detail": "pinball_m1 neu 0.01365035 vs. Reparatur 0.01365035 (Δ 0.00e+00)"
+   },
+   {
+    "name": "t1_wertidentitaet_dur",
+    "ok": true,
+    "detail": "pinball_m1 neu 1631.56121841 vs. Reparatur 1631.56121841 (Δ 0.00e+00)"
+   },
+   {
+    "name": "t4_refit_determinismus",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "t2_joblib_roundtrip_m1_amp",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "t3_onnx_roundtrip_m1_amp",
+    "ok": true,
+    "detail": "max rel. Abweichung 7.31e-08"
+   },
+   {
+    "name": "t2_joblib_roundtrip_m0_amp",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "t3_onnx_roundtrip_m0_amp",
+    "ok": true,
+    "detail": "max rel. Abweichung 1.10e-08"
+   },
+   {
+    "name": "t2_joblib_roundtrip_m1_dur",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "t3_onnx_roundtrip_m1_dur",
+    "ok": true,
+    "detail": "max rel. Abweichung 1.31e-07"
+   },
+   {
+    "name": "t2_joblib_roundtrip_m0_dur",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "t3_onnx_roundtrip_m0_dur",
+    "ok": true,
+    "detail": "max rel. Abweichung 5.19e-08"
+   }
+  ]
+ },
+ "i7_disclaimer": "Forschungsmodell — kein Handelssignal, keine Anlageberatung (I-7). OOS-Ergebnisse der Phase D sind gedämpft (30–38 % IS); Endeval = Live-Shadow-2027.",
+ "hf_plan": {
+  "model_repo": "ogerl/tpf-erstmodell-v1",
+  "wp": "WP-025 Stufe 2"
+ },
+ "elapsed_total_s": 1792.6
+}

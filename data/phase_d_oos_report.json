@@ -1,0 +1,215 @@
+{
+ "oos": {
+  "k1": {
+   "n_oos_rows": 984240,
+   "n_legs_oos_share_of": 1009,
+   "cells": {
+    "k1_amp_q50": {
+     "pinball_m1": 0.030833135134283835,
+     "pinball_m0": 0.02905069194113023,
+     "gain": -0.0017824431931536058,
+     "coverage_oos": 0.618400999756157,
+     "primary": false
+    },
+    "k1_dur_q50": {
+     "pinball_m1": 1632.4103686842084,
+     "pinball_m0": 1698.0779701233687,
+     "gain": 65.66760143916031,
+     "coverage_oos": 0.5347679427781842,
+     "primary": false
+    }
+   }
+  },
+  "k2": {
+   "n_oos_rows": 968400,
+   "n_legs_oos_share_of": 485,
+   "cells": {
+    "k2_amp_q50": {
+     "pinball_m1": 0.06092169593838293,
+     "pinball_m0": 0.060564501863066486,
+     "gain": -0.0003571940753164457,
+     "coverage_oos": 0.5546633622470054,
+     "primary": false
+    },
+    "k2_dur_q50": {
+     "pinball_m1": 6743.499835556053,
+     "pinball_m0": 7258.609315696937,
+     "gain": 515.1094801408844,
+     "coverage_oos": 0.45908405617513426,
+     "primary": false
+    }
+   }
+  },
+  "k3": {
+   "n_oos_rows": 905040,
+   "n_legs_oos_share_of": 304,
+   "cells": {
+    "k3_amp_q50": {
+     "pinball_m1": 0.06870482177122406,
+     "pinball_m0": 0.06678752779978586,
+     "gain": -0.0019172939714381942,
+     "coverage_oos": 0.5698808892424644,
+     "primary": true
+    },
+    "k3_dur_q50": {
+     "pinball_m1": 7665.774968684114,
+     "pinball_m0": 7839.084695985474,
+     "gain": 173.30972730136,
+     "coverage_oos": 0.509223901706002,
+     "primary": true
+    }
+   }
+  },
+  "elapsed_s": 2211.2
+ },
+ "meta": {
+  "tool": "phase_d_modeling.py (WP-014 §2 Phase-D-Vorregistrierung; kanonisch F-R4-2 = kaskade_a0a.zigzag)",
+  "date_utc": "2026-11-22 04:38",
+  "mode": "oos",
+  "spec": [
+   "WP-014 §2 (Vorregistrierung) + §4 (Entscheidungen 2026-11-17)",
+   "WH-001 v1.11 §4.6 (Lauf-Achse, primäre M4-Achse)",
+   "LTM #48 (C/D-Grünlicht, 6 Bedingungen)"
+  ],
+  "decisions_user_2026_11_17": {
+   "4.1_quantiles": "p50 (p50 primär)",
+   "4.2_models": "M1 = Histogram-Gradienten-Quantil (einziges gezähltes Modell); M0 = M1-Familie/4 Preis-Features (Grundlinie, nicht gezählt)",
+   "4.3_count_rule": "Restweg + Restdauer gezählt → 3 × 2 × 1 × 1 = 6 Zellen (12h)",
+   "4.4_green_light": "Selektionslauf (OOS = separates Grünlicht, D-21)"
+  },
+  "registry_status": "PRÄREGISTRIERT (Phase C, 2026-11-16); Änderungen NUR mit Nutzer + neuer Vorregistrierung",
+  "selection_window": {
+   "start_utc": "2018-03-04 08:53",
+   "end_utc_excl": "2025-01-01 00:00",
+   "oos": "2025-01-01 → Datenende, unangetastet (D-21), OOS-Pass = separates Grünlicht"
+  },
+  "null_mechanics_fixed": {
+   "block": "Labels in Blöcken ≤ 6 h (360 Master-Zeilen) permutiert, Features bleiben, M0+M1 neu",
+   "garch": "GARCH(1,1) auf 12h-Selektions-Retours; Läufe/Labels/M0/Kreuzungsalter/M2-Features von Grund auf neu (gleiche Codepfade)",
+   "draws": "B_block = 20, B_garch = 10 (Budget: 1 Ziehung = 4 ML-Refits ≈ 12 min)",
+   "empirical_p": "Anteil Null-Ziehungen mit Gain ≥ beobachtetem Gain (Primärzelle k3×p50, je Zielgröße)"
+  },
+  "primary_cell": "k3 × p50 × {Restweg, Restdauer} × M1 (Claim nur hier, VOR OOS fixiert)",
+  "data_files": {
+   "out/eth_m2/S_total.npy": "f860b6dafc7bb42c6337a2f61a66460c12da02f34a573884529add9cbc7e1bb6",
+   "out/eth_m2/times.npy": "24ff83cf5b1a1d2a646035c20975b44bd621b98aeb94da401b7d874070c9e03a",
+   "data/ETHUSDT_12h.npy": "eca4a64c0c62b488aa9be331b6c846d5239849bb05cb33daae89d33ea67d0a21",
+   "data/ETHUSDT_1h.npy": "6a6baea4d71ca4d14792d56868f7e49a185b1afa00d5973f2b85124e0dba62bd",
+   "data/ETHUSDT_1m.npy (GARCH-Null)": "7b2486fc639a9964eb17b9300dfa09a6f63c47d164182d0dde884b8a11ef9551"
+  },
+  "self_tests": {
+   "n_ok": 21,
+   "n_total": 21,
+   "all_ok": true,
+   "details": [
+    {
+     "name": "t1_zigzag_known",
+     "ok": true,
+     "detail": "[np.int64(2), np.int64(4)]/[np.int8(1), np.int8(-1)]"
+    },
+    {
+     "name": "t2_pinball_p50",
+     "ok": true,
+     "detail": "0.5"
+    },
+    {
+     "name": "t2b_pinball_p90_over",
+     "ok": true,
+     "detail": "0.45"
+    },
+    {
+     "name": "t2c_pinball_under",
+     "ok": true,
+     "detail": "0.09999999999999998"
+    },
+    {
+     "name": "t3_label_amp",
+     "ok": true,
+     "detail": "up p_end/p_t−1 · down 1−p_end/p_t"
+    },
+    {
+     "name": "t3b_label_dur",
+     "ok": true,
+     "detail": "[np.float64(180.0), np.float64(120.0)]"
+    },
+    {
+     "name": "t4_crossing_age",
+     "ok": true,
+     "detail": "3.0"
+    },
+    {
+     "name": "t4b_crossing_age_zero",
+     "ok": true,
+     "detail": "0.0"
+    },
+    {
+     "name": "t4c_crossing_nan",
+     "ok": true,
+     "detail": "nan"
+    },
+    {
+     "name": "t5_sigma",
+     "ok": true,
+     "detail": "0.010170952554312168 vs 0.010170952554312154"
+    },
+    {
+     "name": "t5b_sigma_nan",
+     "ok": true,
+     "detail": "nan"
+    },
+    {
+     "name": "t6_dd_up",
+     "ok": true,
+     "detail": "[np.float64(0.0), np.float64(0.0), np.float64(0.045454545454545414), np.float64(0.0)]"
+    },
+    {
+     "name": "t6b_dd_dn",
+     "ok": true,
+     "detail": "[np.float64(0.0), np.float64(0.0), np.float64(0.052631578947368474), np.float64(0.0)]"
+    },
+    {
+     "name": "t7_perm_blocks",
+     "ok": true,
+     "detail": "Länge/Multimenge/Block-Kontiguität"
+    },
+    {
+     "name": "t9_matrix_rows",
+     "ok": true,
+     "detail": "t_rows=4568756 vs S=4568756"
+    },
+    {
+     "name": "t9b_matrix_start",
+     "ok": true,
+     "detail": "2018-03-11 00:00"
+    },
+    {
+     "name": "t9c_matrix_finite",
+     "ok": true,
+     "detail": "10k Stichprobe-Zeilen alle endlich"
+    },
+    {
+     "name": "t10_gain_positive",
+     "ok": true,
+     "detail": "gain = 1.57176"
+    },
+    {
+     "name": "t11_garch_params",
+     "ok": true,
+     "detail": "w=6.85e-05 a=0.115 b=0.839"
+    },
+    {
+     "name": "t11b_garch_sim",
+     "ok": true,
+     "detail": "mean=-0.0005"
+    },
+    {
+     "name": "t12_determinism",
+     "ok": true,
+     "detail": "n_sel=3576817"
+    }
+   ]
+  },
+  "determinism": "OK (Seed 42, OMP=1, kein RNG im Datenpfad; t12 = Doppel-Lauf bit-identisch)",
+  "elapsed_total_s": 2366.9
+ }
+}

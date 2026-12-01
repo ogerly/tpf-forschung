@@ -1,0 +1,385 @@
+{
+  "version": "v1.0",
+  "created_utc": "2026-11-22T21:22:29Z",
+  "git_commit": "78b5453285dca620b7eb392ab1c25361e2766497",
+  "artifacts": [
+    {
+      "path": "data/BTCUSDT_12h.npy",
+      "sha256": "9bb03a474349f4308d6e89a2a9821737f185fb781d78e60a965c3cb103ac2a96",
+      "bytes": 108032
+    },
+    {
+      "path": "data/BTCUSDT_15m.npy",
+      "sha256": "84fad6e405e287f47e11fd07e9cbd7ae234b069ca140a92fa02d013c19b86394",
+      "bytes": 5172160
+    },
+    {
+      "path": "data/BTCUSDT_1d.npy",
+      "sha256": "6df5b78eb16a1a1288d5c8c5b314571bec69cb31dc7b32c2ae4d910652c1da86",
+      "bytes": 54080
+    },
+    {
+      "path": "data/BTCUSDT_1h.npy",
+      "sha256": "5c970a4b66eeab28ab11a559d20ccbcc517a55f16a67d23ccb6644724f35d865",
+      "bytes": 1293344
+    },
+    {
+      "path": "data/BTCUSDT_1m.npy",
+      "sha256": "edf4ac077930aa0b4ed100eb93132aebf53bf4c5dbcf114a0c26977fdc211aea",
+      "bytes": 77577856
+    },
+    {
+      "path": "data/BTCUSDT_30m.npy",
+      "sha256": "9271e0c09a4674abe4e6d200db15a7972d679bd35d4fee740f223ad9c59f263e",
+      "bytes": 2586272
+    },
+    {
+      "path": "data/BTCUSDT_4h.npy",
+      "sha256": "c57c587dc8c6e8d9881f12773c498b9f83c35308b4caa413ad365d8d326fef8a",
+      "bytes": 323680
+    },
+    {
+      "path": "data/BTCUSDT_5m.npy",
+      "sha256": "4270df6aa6a459e1f86d56a02e3479037ed1474b12337cacf78d712c9879e3e3",
+      "bytes": 15515904
+    },
+    {
+      "path": "data/BTCUSDT_6h.npy",
+      "sha256": "a1488930ae29dce27f08f008fc7f72b41f6cb9af5ed8d2d2c11e66e6389e3c22",
+      "bytes": 215904
+    },
+    {
+      "path": "data/ETHUSDT_12h.npy",
+      "sha256": "eca4a64c0c62b488aa9be331b6c846d5239849bb05cb33daae89d33ea67d0a21",
+      "bytes": 108352
+    },
+    {
+      "path": "data/ETHUSDT_15m.npy",
+      "sha256": "85ed08cb3131f43343d773a2f234bde4efd365cac96f45f57035bed2245a37d1",
+      "bytes": 5187072
+    },
+    {
+      "path": "data/ETHUSDT_1d.npy",
+      "sha256": "fd38bc4e590681c751938871739819b04cba32d6fff79d15d2ee2427ac2ca46d",
+      "bytes": 54240
+    },
+    {
+      "path": "data/ETHUSDT_1h.npy",
+      "sha256": "6a6baea4d71ca4d14792d56868f7e49a185b1afa00d5973f2b85124e0dba62bd",
+      "bytes": 1297072
+    },
+    {
+      "path": "data/ETHUSDT_1m.npy",
+      "sha256": "7b2486fc639a9964eb17b9300dfa09a6f63c47d164182d0dde884b8a11ef9551",
+      "bytes": 77798960
+    },
+    {
+      "path": "data/ETHUSDT_30m.npy",
+      "sha256": "2b05716077ca0c387fa16f90dfb055638db3d31d18005bb47f3a174ef2907d69",
+      "bytes": 2593728
+    },
+    {
+      "path": "data/ETHUSDT_4h.npy",
+      "sha256": "5bf7740ddf4f4cbd92506de27c7e83f71b41c3369a7afc7232a7fb115b79ebcc",
+      "bytes": 324608
+    },
+    {
+      "path": "data/ETHUSDT_5m.npy",
+      "sha256": "7deea44e6fafae7fd451d0b41488e099b108b79aaa7bb1daad39dfae3f8bc8ae",
+      "bytes": 15560496
+    },
+    {
+      "path": "data/ETHUSDT_6h.npy",
+      "sha256": "a40fb7e23b40e95d852bfad22c0558cdbc222f53320ccdf94ebe9fcacd5a923d",
+      "bytes": 216528
+    },
+    {
+      "path": "data/manifest.json",
+      "sha256": "e9d6ae01e4da3e5f9c6c03864e60ba4b325a98b4336c8356921c5ff5ca618776",
+      "bytes": 3350
+    },
+    {
+      "path": "data/manifest_eth.json",
+      "sha256": "9f39ebe44afef666115e3ef4219c67921b6e3d1ded94399fb469402bc317777d",
+      "bytes": 3433
+    },
+    {
+      "path": "data/klines/BTCUSDT_1m_full.npy",
+      "sha256": "4d383180d4d309f236ace3de2925012d4bbfab7214538f0d8b40798a85bc6428",
+      "bytes": 428148640
+    },
+    {
+      "path": "data/klines/ETHUSDT_1m_full.npy",
+      "sha256": "9258d7ea0b9d3cbb9a2a2884a83574d435eb38dbda512e5308e1058bc5be4ea1",
+      "bytes": 428133768
+    },
+    {
+      "path": "data/klines/BTCUSDT_1m_full_manifest.json",
+      "sha256": "14f320786b5048a0f547cb5920001d88ad02fb69c1166566ffe83a4269da55a1",
+      "bytes": 559
+    },
+    {
+      "path": "data/klines/ETHUSDT_1m_full_manifest.json",
+      "sha256": "8bfad1a18018a125846e80f3c40b284de29acd40c833cf0ae481f5fc8cf67f50",
+      "bytes": 559
+    },
+    {
+      "path": "data/macro/btc_mcap_1d.npy",
+      "sha256": "2d3f41027e65dd19372fb6a445c0bf0fa52bd8c4b8b453690d175bbfae6ca0c5",
+      "bytes": 54080
+    },
+    {
+      "path": "data/macro/btc_supply_1d.npy",
+      "sha256": "08b01ab589b8d288417e63131c301a7a55bb9d68fa5b653c244205599934d766",
+      "bytes": 54080
+    },
+    {
+      "path": "data/macro/manifest.json",
+      "sha256": "33111cecfd5e41382052d778ea66368d3ac9b66b78fba8e37e094a0d8746b627",
+      "bytes": 2456
+    },
+    {
+      "path": "out/m2/S_total.npy",
+      "sha256": "862bcbd2e6aaa6bdc7bb6cfdae29f053cd92d15ba604aac01174fa2935d44d0e",
+      "bytes": 7069262352
+    },
+    {
+      "path": "out/m2/times.npy",
+      "sha256": "3dcd6617597b662b501c0a7fb623fca408183185f3600088fcb18b706fed84a2",
+      "bytes": 36439624
+    },
+    {
+      "path": "out/m2/column_names.json",
+      "sha256": "232b044a4624dbd0ec5a4655b40e8b95d6c964bbd963c976d3d9455ec073ad0b",
+      "bytes": 5254
+    },
+    {
+      "path": "out/m2/m2_report.json",
+      "sha256": "b7487bd427bafc6f7e43aee6237261c35d2c4d3793885f2abcd2f6fc9ac2f4fb",
+      "bytes": 3642
+    },
+    {
+      "path": "out/m2/tf_features/12h.npy",
+      "sha256": "f9e256510fa745d29b3c15d27ef5020165de99031b188f1394287fc1d8a6c733",
+      "bytes": 1125008
+    },
+    {
+      "path": "out/m2/tf_features/12h_times.npy",
+      "sha256": "2450f442289c9fa574737cba6cfcb63b161507fc40587ae84b7660f4e06aaeb5",
+      "bytes": 52448
+    },
+    {
+      "path": "out/m2/tf_features/15m.npy",
+      "sha256": "b3eec567c736c664bdf3f0b8ebf0c6a48499d716189b0cef4be9feff4e34b12b",
+      "bytes": 55564040
+    },
+    {
+      "path": "out/m2/tf_features/15m_times.npy",
+      "sha256": "336e7a9c899a9dd92b9b06e6ae4672bc40bbfca2054e1782fa8fb4fc56b8b9d2",
+      "bytes": 2584496
+    },
+    {
+      "path": "out/m2/tf_features/1d.npy",
+      "sha256": "6d9a7cc68859e3f10c9a5ab9777cd0331f58c6e50ab6a4e1dc1f843836670ec9",
+      "bytes": 545024
+    },
+    {
+      "path": "out/m2/tf_features/1d_times.npy",
+      "sha256": "6b6a909d7360e7d8e43be6ae37f3527d6979a3de0ddae9c63970820c8fa649c0",
+      "bytes": 25472
+    },
+    {
+      "path": "out/m2/tf_features/1h.npy",
+      "sha256": "58dbde2c8b0fd6b5298c3d4da594d06a2202245ed04c2034f7ddbf38d9ae1646",
+      "bytes": 13866940
+    },
+    {
+      "path": "out/m2/tf_features/1h_times.npy",
+      "sha256": "3c0db531afcde6e6e9da9df9d13bf1ccd86a132fbb2a3004fe4569bad7e533e9",
+      "bytes": 645096
+    },
+    {
+      "path": "out/m2/tf_features/1m.npy",
+      "sha256": "84ac07c753f956a60e34f0886dbf48cb89806afe190c389259b65880adeee226",
+      "bytes": 833925444
+    },
+    {
+      "path": "out/m2/tf_features/1m_times.npy",
+      "sha256": "0de5aaceaad11c230494c62313e5b582a7af039458130c57ea6e8ffb6a71c027",
+      "bytes": 38787352
+    },
+    {
+      "path": "out/m2/tf_features/30m.npy",
+      "sha256": "a66b25d1b764230ce705144ef0ebdfeb80980dcfc1725d79af4b480a614893a4",
+      "bytes": 27765744
+    },
+    {
+      "path": "out/m2/tf_features/30m_times.npy",
+      "sha256": "582030087d1f1a6b28d1c0c3cb55152125cd0c63b466aba724b1e9e6abbc3e7e",
+      "bytes": 1291552
+    },
+    {
+      "path": "out/m2/tf_features/4h.npy",
+      "sha256": "a145c8d7f7d9a99a77145804d3bf371812c2eb09a11bc290615e054ed08ab033",
+      "bytes": 3443052
+    },
+    {
+      "path": "out/m2/tf_features/4h_times.npy",
+      "sha256": "2e3fa30a1fc2401e6e2dbe74c24964759404abddbba8714129407bfd488b0345",
+      "bytes": 160264
+    },
+    {
+      "path": "out/m2/tf_features/5m.npy",
+      "sha256": "b60da02d900d4384315b56c6e2071590f81098a446550d91b4a46eecb088c15f",
+      "bytes": 166758944
+    },
+    {
+      "path": "out/m2/tf_features/5m_times.npy",
+      "sha256": "33ee9e4bf0e8a1545ceb004a69446c55e05b39030f840842c65738083abea17d",
+      "bytes": 7756352
+    },
+    {
+      "path": "out/m2/tf_features/6h.npy",
+      "sha256": "9dd78b04d99edefccaa2f8b2dcba4a62aa19c830e360c16365688f3b2fcb6762",
+      "bytes": 2284632
+    },
+    {
+      "path": "out/m2/tf_features/6h_times.npy",
+      "sha256": "86b566f49d9013125f8262f7ea531037e2ea3f6d25febb67b3b3e5fa6732b66d",
+      "bytes": 106384
+    },
+    {
+      "path": "out/eth_m2/S_total.npy",
+      "sha256": "f860b6dafc7bb42c6337a2f61a66460c12da02f34a573884529add9cbc7e1bb6",
+      "bytes": 7090709440
+    },
+    {
+      "path": "out/eth_m2/times.npy",
+      "sha256": "24ff83cf5b1a1d2a646035c20975b44bd621b98aeb94da401b7d874070c9e03a",
+      "bytes": 36550176
+    },
+    {
+      "path": "out/eth_m2/column_names.json",
+      "sha256": "232b044a4624dbd0ec5a4655b40e8b95d6c964bbd963c976d3d9455ec073ad0b",
+      "bytes": 5254
+    },
+    {
+      "path": "out/phase_c/phase_c_label_report.json",
+      "sha256": "2feec1a471232bd5e605f4d791ed23a790053be3c304944e01847e33f774e23c",
+      "bytes": 589234
+    },
+    {
+      "path": "out/phase_c/testfamily_registry.json",
+      "sha256": "17c03a052785282f6385cbaacc00dab2c4ba4df90f4ce658100bdcbc0b699d24",
+      "bytes": 6055
+    },
+    {
+      "path": "out/phase_d/phase_d_report.json",
+      "sha256": "1e1ea0a6a62da68342419c281271454ba527ec394b5e0c8710f1c487d933db85",
+      "bytes": 32242
+    },
+    {
+      "path": "out/phase_d/phase_d_summary.md",
+      "sha256": "1ef838d15a9124c43267367bff7bc43516472678759de48ecbb98e1bed18151b",
+      "bytes": 4949
+    },
+    {
+      "path": "out/phase_d/phase_d_oos_report.json",
+      "sha256": "aa798a70c0acb7d8c511d6d29bd1020706df1f04dcb938b689f72a2881e17d33",
+      "bytes": 11228
+    },
+    {
+      "path": "out/phase_d/phase_d_oos_summary.md",
+      "sha256": "4e4b3ab6ecadb9c4dbc81f262475685a46ef260f9228a9da8a8b3473cb6d4983",
+      "bytes": 4288
+    },
+    {
+      "path": "out/phase_e/phase_d_report.json",
+      "sha256": "ae413afbb1a03a65256b10895fdc3fabb56e2d52571e1ad49ad07dc11c4ac348",
+      "bytes": 15132
+    },
+    {
+      "path": "out/phase_e/phase_d_summary.md",
+      "sha256": "2ce400c949381e05697ac259d7bdcb65383f33bde2736fd963d61b98322ed4ba",
+      "bytes": 3333
+    },
+    {
+      "path": "out/phase_e/phase_d_oos_report.json",
+      "sha256": "5c60e8e47b35b007d9bed3469dd81218e131d54820f23f9ab5a1eb205218c92f",
+      "bytes": 6106
+    },
+    {
+      "path": "out/phase_e/phase_d_oos_summary.md",
+      "sha256": "95856128bdae7658f5222fc18191a153f9092214d20f35e27e183a670490f5b2",
+      "bytes": 2676
+    },
+    {
+      "path": "out/phase_e/testfamily_registry.json",
+      "sha256": "01fd3cf62eef5a45397467387de88a29b5d1dc64f489c836a712c09fa1164b1a",
+      "bytes": 3154
+    },
+    {
+      "path": "out/m3/m3_explore_b_report.json",
+      "sha256": "cddfaf04fa86613a562f774fae600f7e8b71fe4a069acb42fd3b38580fa90a0c",
+      "bytes": 650476
+    },
+    {
+      "path": "out/m3/m3_explore_report.json",
+      "sha256": "7e31930928f6cec43cdfe70ddfa82c8677cade503548342d46c5ad4f23b4ca6b",
+      "bytes": 16811
+    },
+    {
+      "path": "out/m3/m3_labeling_quick_report.json",
+      "sha256": "eae5a19c91b3baf94b76585b3c16782b25e7ac52c1daeed3564c18bc0392d2fc",
+      "bytes": 9758
+    },
+    {
+      "path": "out/m3/m3_labeling_report.json",
+      "sha256": "91eefd12ce0922534569e455249decaf4f947084aa79305c52d7527f4a724dd3",
+      "bytes": 34803
+    },
+    {
+      "path": "out/kaskade/kaskade_a0a_report.json",
+      "sha256": "61bd8d44dee99d19383cd9f21a542b02cbcdff156e65fa568eb6c78bbceb4eec",
+      "bytes": 78605
+    },
+    {
+      "path": "out/kaskade/kaskade_a0a_report_a0only.json",
+      "sha256": "18a0f09cda2a48951e5c931dbb40521035dcf8b47fe470868b41aaa0fca8865a",
+      "bytes": 29695
+    },
+    {
+      "path": "out/d38/d38_eval_report_v3.json",
+      "sha256": "6ac72d184fa4c0ca31882b17f9567965466abbb267b23f439fdc843d45af5e63",
+      "bytes": 123304
+    }
+  ],
+  "n_artifacts": 70,
+  "requirements_lock": "requirements.lock",
+  "known_issues": [
+    {
+      "id": "F-018-1",
+      "file": "out/m2/m2_report.json",
+      "note": "Report trägt Partial-Flush-SHA 7cf5be38… (Artefakt); kanonische Matrix-SHA = 862bcbd2… (unabhängig re-verifiziert, WP-003/A6). Report nicht in-place korrigiert — Records (WH-001/INDEX/LTM) führen die kanonische SHA."
+    },
+    {
+      "id": "D-46-DEFECT",
+      "note": "M0-Grundlinie (Lauf-Alter/Zurückstand/Richtung) = leaky (finale Zigzag-Pivots, WP-020 §5) — M1-vs-M0-Kontraste werden mit kausalem M0 NUR im Selektionsfenster neu gerechnet (D-46-1 = b); OOS 2025/26 bleibt verbraucht (D-21); OOS-Bewertung via Live-Shadow-OOS 2027 (D-45a)."
+    }
+  ],
+  "rules": {
+    "P-1": "nicht-destruktiv — Freeze ändert keine Quelldateien",
+    "D-47": "Reihenfolge Klines → Freeze v1.0 → Makro (v1.1)",
+    "D-21": "OOS 2025/26 verbraucht (BTC + ETH, je genau 1×)",
+    "D-45a": "Live-Shadow-Run = OOS 2027 (BTC/ETH/XRP, ab 2026-11-22)"
+  },
+  "not_in_v1": [
+    "Jahresdateien",
+    "M2.5-Persistenzschicht",
+    "Kreuzungs-Ereignis-Index",
+    "Makro-Block (D-48/49)",
+    "kausales-M0-Re-Run-Artefakte"
+  ],
+  "missing_expected": [],
+  "freeze_sha256": "af72229d060e8ca7bfe34402fd4ea6dc77779884dd2d22bf3fbba13925cc1e2a"
+}

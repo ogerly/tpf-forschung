@@ -1,0 +1,27 @@
+{
+ "window_utc": [
+  "2018-03-03 14:13",
+  "2024-12-31 23:59"
+ ],
+ "sel_start_ms": 1520153600000,
+ "sel_end_ms": 1735689600000,
+ "source": "M1 Binance BTCUSDT (data/BTCUSDT_*_1h.npy etc., SHA im M1-Manifest)",
+ "note": "Nur Selektionsfenster 2018-03 → 2024-12 (D-38: nie OOS 2025/26). [ts_open_ms, close].",
+ "files": {
+  "1d": {
+   "file": "WORKING/TOOLS/d38/d38_price_1d.json",
+   "n": 2494,
+   "sha256": "5ec85cd57e3b7e8350f05cfba239ec725bb57d98afeb0d7f55a693467e256a81"
+  },
+  "4h": {
+   "file": "WORKING/TOOLS/d38/d38_price_4h.json",
+   "n": 14958,
+   "sha256": "a9482929a0f33224abd9881e20a3c8cee15dd5fbf3bc140db74c5da2fc1d15cf"
+  },
+  "1h": {
+   "file": "WORKING/TOOLS/d38/d38_price_1h.json",
+   "n": 59783,
+   "sha256": "d84da4ff0c883e74036fe62a6dd333d743ef8bb114c0aa0420287d8031b96696"
+  }
+ }
+}

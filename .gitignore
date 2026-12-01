@@ -1,0 +1,21 @@
+# TPF-Forschung — .gitignore
+# Secrets (niemals im Repo, WP-042 §3 / WH-002):
+.env
+*.env
+*.token
+# Python:
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Schwere Daten (Pipelines statt Roh-Daten, WH-002):
+*.npy
+*.npz
+*.parquet
+*.npx
+# Agent-Harness / lokale Workspace-Artefakte:
+opencode.json
+WORKING/
+# OS:
+.DS_Store
+Thumbs.db

@@ -1,0 +1,67 @@
+# TPF-Forschung — Lizenz
+
+Dieses Repository ist **dual-lizenziert** (wie das HF-Dataset `ogerl/tpf-trainingsdaten-v1`):
+
+| Bestandteil | Lizenz |
+|---|---|
+| **Code** (`code/`, `*.py`, `*.sh`) | **MIT License** |
+| **Doku** (`spec/`, `registry/`, `site/`, `README.md`, `CONTRIBUTING.md`, `REPLICATION.md`, `data/`-Manifeste) | **Creative Commons Attribution 4.0 International (CC BY 4.0)** |
+
+Attribution (CC BY): „TPF-Forschung — Moving Averages als Tiefpassfilter verschiedener Ordnung“,
+https://github.com/ogerly/tpf-forschung
+
+---
+
+## MIT License (Code)
+
+Copyright (c) 2026 ogerly
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## CC BY 4.0 (Doku)
+
+Sie dürfen:
+
+- **Teilen** — das Material in jedem Format oder Medium kopieren und weiterverteilen
+- **Bearbeiten** — das Material remixen, verändern und darauf aufbauen für **jeden** Zweck,
+  auch kommerziell —
+
+unter der Bedingung:
+
+- **Namensnennung** — Sie müssen angemessene Urhebernennung geben
+  („TPF-Forschung“, github.com/ogerly/tpf-forschung), auf Änderungen hinweisen
+  und eine Lizenz zuweisen, die von der Originallizenz abweicht.
+  Sie dürfen dies nicht so tun, als würde der Lizenzgeber Sie oder Ihre Nutzung billigen.
+
+**Es werden keine Einschränkungen auferlegt**, die gesetzlich erlaubt sind, und
+**keine Bedingungen**, die gegen die Lizenzverpflichtungen verstoßen.
+
+**Keine weiteren Bedingungen** — Sie dürfen keine rechtlichen Einschränkungen oder
+technologischen Schutzmaßnahmen auferlegen, die andere daran hindern,
+das Material auf die von der Lizenz erlaubte Weise zu nutzen.
+
+Das Volltext-Lizenzdokument: https://creativecommons.org/licenses/by/4.0/legalcode
+
+---
+
+> **Ehrlichkeits-Hinweis (I-7):** Dieses Repository ist **Forschung** — kein Handelssignal,
+> keine Anlageberatung. Jede Zahl in `data/` und `spec/` trägt ihre Charakterisierung
+> (In-Sample / OOS / explorativ) als Teil der Zahl (D-55).
